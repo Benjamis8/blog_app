@@ -1,0 +1,27 @@
+<h1><%= @article.title %></h1>
+<p><%= @article.body %></p>
+
+<br> 
+
+<%= link_to "Edit", edit_article_path(@article) %>
+
+<br>
+
+<%= link_to "Destroy", article_path(@article), data: {
+                    turbo_method: :delete,
+                    turbo_confirm: "Are you sure?"
+                  } %>
+
+<br>                
+
+<%= link_to "Home", articles_path %>
+
+<br> 
+
+<h2>Comments (<%= @article.comments.count %>) </h2>
+  <%= render @article.comments.select(&:persisted?) %>
+
+<br> 
+
+<%= render "comments/form" %> 
+<h4><%= link_to "comments:", article_comments_path(@article)%> <%= @article.comments.count%></h4>
